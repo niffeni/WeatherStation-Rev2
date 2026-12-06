@@ -1,5 +1,5 @@
 //WeatherStation-Rev2
-#define SOFTWARE_VERSION "0.1.0"
+#define SOFTWARE_VERSION "0.1.1"
 
 #include <Wire.h>                 // Библиотека для работы I2C
 #include <OneWire.h>              // Библиотека для работы OneWire
@@ -59,64 +59,106 @@ float ReadHumIn(){                     // Функция опроса влажн
 
 void DisplayStartup(){                 // Функция вывода стартового сообщения на дисплей
   display.clearDisplay();
-  display.setTextSize(2);
+  display.setTextSize(1);
   display.setCursor(0, 0);
-  display.println("Starting");
+  display.println("Weather Station");
+  display.drawFastHLine(0, 11, 128, SSD1306_WHITE);
   
+  display.setTextSize(1);
+  display.setCursor(0, 16);
+  display.println("Starting...");
+
   display.setTextSize(1);
   display.setCursor(0, 56);
   display.println("Firmware v" SOFTWARE_VERSION);
   display.display();
 }
 
-void DisplaySensorError(){             // Функция вывода сообщения об ошибке на дисплей
+void DisplayInternalSensorError(){             // Функция вывода сообщения об ошибке внутреннего датчика на дисплей
   display.clearDisplay();
-  display.setTextSize(2);
+  display.setTextSize(1);
   display.setCursor(0, 0);
   display.println("Error");
+  display.drawFastHLine(0, 11, 128, SSD1306_WHITE);
 
   display.setTextSize(1);
   display.setCursor(0, 16);
-  display.println("Check sensors");
+  display.println("Internal sensor error");
+
+  display.setTextSize(1);
+  display.setCursor(0, 56);
+  display.println("Firmware v" SOFTWARE_VERSION);
+  display.display();
+}
+
+void DisplayExternalSensorError(){             // Функция вывода сообщения об ошибке внешнего датчика на дисплей
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setCursor(0, 0);
+  display.println("Error");
+  display.drawFastHLine(0, 11, 128, SSD1306_WHITE);
+
+  display.setTextSize(1);
+  display.setCursor(0, 16);
+  display.println("External sensor error");
+
+  display.setTextSize(1);
+  display.setCursor(0, 56);
+  display.println("Firmware v" SOFTWARE_VERSION);
   display.display();
 }
 
 void DisplayIndoorsTemp(){             // Функция отображения температуры в помещении
   display.clearDisplay();
-  display.setTextSize(2);
+  display.setTextSize(1);
   display.setCursor(0, 0);
   display.println("Indoors");
+  display.drawFastHLine(0, 11, 128, SSD1306_WHITE);
 
-  display.setTextSize(3);
-  display.setCursor(0, 32);
+  display.setTextSize(1);
+  display.setCursor(0, 16);
+  display.println("Temperature");
+
+  display.setTextSize(2);
+  display.setCursor(0, 36);
   display.print(TempIn, 1);
-  display.println("C");
+  display.println(" C");
   display.display();
 }
 
 void DisplayIndoorsHum(){              // Функция отображения влажности в помещении
   display.clearDisplay();
-  display.setTextSize(2);
+  display.setTextSize(1);
   display.setCursor(0, 0);
   display.println("Indoors");
+  display.drawFastHLine(0, 11, 128, SSD1306_WHITE);
 
-  display.setTextSize(3);
-  display.setCursor(0, 32);
+  display.setTextSize(1);
+  display.setCursor(0, 16);
+  display.println("Humidity");
+
+  display.setTextSize(2);
+  display.setCursor(0, 36);
   display.print(HumIn, 1);
-  display.println("%");
+  display.println(" %");
   display.display();
 }
 
 void DisplayOutdoorsTemp(){            // Функция отображения температуры на улице
   display.clearDisplay();
-  display.setTextSize(2);
+  display.setTextSize(1);
   display.setCursor(0, 0);
   display.println("Outdoors");
+  display.drawFastHLine(0, 11, 128, SSD1306_WHITE);
 
-  display.setTextSize(3);
-  display.setCursor(0, 32);
+  display.setTextSize(1);
+  display.setCursor(0, 16);
+  display.println("Temperature");
+
+  display.setTextSize(2);
+  display.setCursor(0, 36);
   display.print(TempOut, 1);
-  display.println("C");
+  display.println(" C");
   display.display();
 }
 
@@ -160,17 +202,18 @@ void loop() {
 
     if (TempOut == DEVICE_DISCONNECTED_C || isnan(TempIn) || isnan(HumIn)) {   // Обработка ошибок
       error = true;
-      DisplaySensorError();
 
       digitalWrite(LED_GREEN, LOW);
       digitalWrite(LED_RED, HIGH);
 
       if(TempOut == DEVICE_DISCONNECTED_C){      // Обработка ошибки DS18B20
         Serial.println("Error: Check DS18B20");
+        DisplayExternalSensorError();
       }
 
       if (isnan(TempIn) || isnan(HumIn)){        // Обработка ошибки DHT22
         Serial.println("Error: Check DHT22");
+        DisplayInternalSensorError();
       }
     }
 

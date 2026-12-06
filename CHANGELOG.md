@@ -15,3 +15,11 @@ All significant changes to the project are documented in this file.
 - Sensor error detection and indication.
 - Wokwi simulation diagram.
 - Project documentation and connection diagrams.
+
+## [0.1.1] - 2026-12-07
+
+### Changed
+- The data display functions on the OLED 0.96” have been redesigned.
+
+### Added
+- Separate display of error messages for the DHT22 and DS18B20 sensors (previously, a general message was displayed when any sensor failed).
