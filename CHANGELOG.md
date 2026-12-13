@@ -23,3 +23,10 @@ All significant changes to the project are documented in this file.
 
 ### Added
 - Separate display of error messages for the DHT22 and DS18B20 sensors (previously, a general message was displayed when any sensor failed).
+
+## [0.1.2] - 2026-12-13
+
+### Changed 
+- Removed the unused `error` variable.
+- Removed duplicate `display.setTextSize(1);` calls.
+- Minor cleanup of the sketch file to improve readability.
